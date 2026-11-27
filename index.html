@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FATECH | Desenvolvimento Web</title>
+  <meta name="description" content="Sites, lojas virtuais e sistemas web sob medida. Peça seu orçamento pelo WhatsApp.">
+  <link rel="icon" href="img/simbolo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Luz azul que segue o mouse (controlada pelo script.js) -->
+  <div class="brilho" id="brilho"></div>
+
+  <!-- ============ TOPO / MENU ============ -->
+  <header class="topo" id="topo">
+    <a class="marca" href="#inicio">
+      <img src="img/simbolo.png" alt="" width="44">
+      <span>FATECH</span>
+    </a>
+    <nav class="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#orcamento">Orçamento</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <!-- data-contato="whatsapp" -> o link é preenchido pelo script.js -->
+    <a class="botao botao-pequeno" data-contato="whatsapp" href="#contato">Falar no WhatsApp</a>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <canvas id="rede" aria-hidden="true"></canvas>
+
+      <div class="hero-texto">
+        <h1>Sites que vendem enquanto você dorme.</h1>
+        <p class="digitando">Criamos <strong id="digitado"></strong><span class="cursor"></span></p>
+        <p class="hero-sub">Do primeiro rascunho ao site no ar, cuidamos de tudo para o seu negócio ser encontrado e escolhido.</p>
+        <div class="hero-botoes">
+          <a class="botao" href="#orcamento">Montar meu orçamento</a>
+          <a class="botao botao-vazio" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+
+      <div class="hero-logo">
+        <div class="anel"></div>
+        <img src="img/logo-completo.png" alt="FATECH Desenvolvimento Web">
+      </div>
+    </section>
+
+    <!-- Faixa de tecnologias em movimento (o script duplica o conteúdo para o loop ficar contínuo) -->
+    <div class="faixa" aria-label="Tecnologias">
+      <div class="faixa-trilho" id="trilho">
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Node.js</span>
+        <span>WordPress</span><span>UX/UI</span><span>SEO</span><span>Responsivo</span><span>Hospedagem</span>
+      </div>
+    </div>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section class="secao" id="servicos">
+      <h2 class="revelar">O que a FATECH entrega</h2>
+      <p class="secao-sub revelar">Passe o mouse nos cartões. Cada projeto é feito sob medida para o seu negócio.</p>
+
+      <div class="grade">
+        <!-- Para editar um serviço, mude o <h3> e o <p>. Para criar outro, copie um bloco <article> inteiro. -->
+        <article class="cartao revelar">
+          <h3>Sites institucionais</h3>
+          <p>Apresente sua empresa com um site rápido, bonito e que funciona em qualquer tela.</p>
+        </article>
+        <article class="cartao revelar">
+          <h3>Landing pages</h3>
+          <p>Páginas focadas em uma única ação: pedir orçamento, comprar ou agendar.</p>
+        </article>
+        <article class="cartao revelar">
+          <h3>Lojas virtuais</h3>
+          <p>Catálogo, carrinho e formas de pagamento para você vender o dia todo.</p>
+        </article>
+        <article class="cartao revelar">
+          <h3>Sistemas sob medida</h3>
+          <p>Painéis, cadastros e automações que trocam planilhas bagunçadas por algo organizado.</p>
+        </article>
+        <article class="cartao revelar">
+          <h3>Redesign e manutenção</h3>
+          <p>Seu site é antigo ou lento? Atualizamos o visual, corrigimos erros e damos suporte.</p>
+        </article>
+        <article class="cartao revelar">
+          <h3>Outros projetos</h3>
+          <p>Tem uma ideia diferente? Conte pelo WhatsApp e vemos juntos como tirar do papel.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROCESSO (aqui a numeração faz sentido: é uma sequência) ============ -->
+    <section class="secao" id="processo">
+      <h2 class="revelar">Do primeiro contato ao site no ar</h2>
+      <ol class="passos">
+        <li class="revelar"><span>1</span><h3>Conversa</h3><p>Você conta o que precisa e quem quer alcançar.</p></li>
+        <li class="revelar"><span>2</span><h3>Proposta</h3><p>Enviamos escopo, prazo e valor, sem surpresas.</p></li>
+        <li class="revelar"><span>3</span><h3>Desenvolvimento</h3><p>Você acompanha e aprova cada etapa.</p></li>
+        <li class="revelar"><span>4</span><h3>Entrega e suporte</h3><p>Site no ar e ajuda depois da publicação.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ SIMULADOR DE ORÇAMENTO ============ -->
+    <section class="secao" id="orcamento">
+      <h2 class="revelar">Monte seu orçamento</h2>
+      <p class="secao-sub revelar">Marque o que você precisa. A estimativa aparece na hora e o pedido segue pronto para o WhatsApp.</p>
+
+      <div class="simulador revelar">
+        <div class="opcoes">
+          <!-- EDITE OS PREÇOS: mude o número em data-preco (valor "a partir de", em reais) -->
+          <label class="opcao"><input type="checkbox" data-preco="800"  data-nome="Site institucional"><span>Site institucional</span><em>a partir de R$ 800</em></label>
+          <label class="opcao"><input type="checkbox" data-preco="500"  data-nome="Landing page"><span>Landing page</span><em>a partir de R$ 500</em></label>
+          <label class="opcao"><input type="checkbox" data-preco="1500" data-nome="Loja virtual"><span>Loja virtual</span><em>a partir de R$ 1.500</em></label>
+          <label class="opcao"><input type="checkbox" data-preco="2000" data-nome="Sistema sob medida"><span>Sistema sob medida</span><em>a partir de R$ 2.000</em></label>
+          <label class="opcao"><input type="checkbox" data-preco="300"  data-nome="Redesign / manutenção"><span>Redesign / manutenção</span><em>a partir de R$ 300</em></label>
+        </div>
+
+        <div class="resumo">
+          <p>Estimativa inicial</p>
+          <strong id="total">R$ 0</strong>
+          <small>Valor aproximado. O orçamento final depende do que você precisa.</small>
+          <input type="text" id="nome" placeholder="Seu nome" autocomplete="name">
+          <button class="botao" id="enviar" type="button">Enviar pelo WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="secao" id="contato">
+      <h2 class="revelar">Vamos conversar?</h2>
+      <p class="secao-sub revelar">Escolha o canal que for melhor para você.</p>
+
+      <div class="contatos">
+        <a class="contato revelar" data-contato="whatsapp" target="_blank" rel="noopener">
+          <h3>WhatsApp</h3><p>Resposta mais rápida</p>
+        </a>
+        <a class="contato revelar" data-contato="email">
+          <h3>E-mail</h3><p data-texto="email"></p>
+        </a>
+        <a class="contato revelar" data-contato="instagram" target="_blank" rel="noopener">
+          <h3>Instagram</h3><p data-texto="instagram"></p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img src="img/logo-completo.png" alt="FATECH" width="120">
+    <p>&copy; <span id="ano"></span> FATECH Desenvolvimento Web. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

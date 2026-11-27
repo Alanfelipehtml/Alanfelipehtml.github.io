@@ -1,0 +1,196 @@
+/* ==========================================================
+   CORES DA MARCA (tiradas do logo). Mude aqui e o site todo muda.
+   ========================================================== */
+:root {
+  --azul: #0a66e0;          /* azul principal do logo */
+  --azul-vivo: #0583f5;     /* azul mais claro (degradê do "F") */
+  --azul-luz: #4da3ff;      /* azul para brilhos */
+  --preto: #050507;         /* fundo */
+  --grafite: #0e1119;       /* fundo dos cartões */
+  --linha: #1d2433;         /* bordas discretas */
+  --branco: #ffffff;
+  --cinza: #9aa4b5;
+  --degrade: linear-gradient(135deg, var(--azul), var(--azul-vivo));
+  --titulo: "Exo 2", system-ui, sans-serif;
+  --texto: "Sora", system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  font-family: var(--texto);
+  background: var(--preto);
+  color: var(--branco);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* Luz que segue o mouse */
+.brilho {
+  position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none;
+  width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(10,102,224,.28), transparent 65%);
+  transform: translate(-50%, -50%);
+  transition: opacity .3s;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-block; padding: .9rem 1.6rem; border: 0; border-radius: 999px;
+  background: var(--degrade); color: var(--branco);
+  font: 600 1rem var(--texto); cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(5,131,245,.6);
+  transition: transform .2s, box-shadow .3s;
+}
+.botao:hover { transform: translateY(-3px); box-shadow: 0 10px 30px -5px rgba(5,131,245,.7); }
+.botao-pequeno { padding: .6rem 1.1rem; font-size: .9rem; }
+.botao-vazio { background: transparent; border: 2px solid var(--azul); box-shadow: none; }
+.botao-vazio:hover { background: var(--azul); }
+
+:focus-visible { outline: 3px solid var(--azul-luz); outline-offset: 3px; }
+
+/* ---------- Topo ---------- */
+.topo {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .8rem clamp(1rem, 4vw, 3rem);
+  transition: background .3s, backdrop-filter .3s;
+}
+.topo.rolou { background: rgba(5,5,7,.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
+.marca { display: flex; align-items: center; gap: .6rem; font: 800 1.4rem var(--titulo); letter-spacing: .06em; }
+.menu { display: flex; gap: 1.8rem; }
+.menu a { color: var(--cinza); font-size: .95rem; transition: color .2s; }
+.menu a:hover { color: var(--branco); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; z-index: 1; min-height: 100vh;
+  display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 2rem;
+  padding: 7rem clamp(1rem, 6vw, 6rem) 4rem;
+}
+#rede { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+.hero h1 {
+  font: 800 clamp(2.4rem, 5.5vw, 4.6rem)/1.05 var(--titulo);
+  animation: entrar 1s cubic-bezier(.2,.8,.2,1) both;
+}
+.digitando { margin-top: 1.4rem; font-size: clamp(1.1rem, 2.2vw, 1.6rem); animation: entrar 1s .25s both; }
+.digitando strong { color: var(--azul-luz); }
+.cursor { display: inline-block; width: 3px; height: 1.2em; margin-left: 4px; vertical-align: text-bottom; background: var(--azul-vivo); animation: piscar 1s steps(1) infinite; }
+.hero-sub { margin-top: 1rem; max-width: 52ch; color: var(--cinza); animation: entrar 1s .45s both; }
+.hero-botoes { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; animation: entrar 1s .65s both; }
+
+.hero-logo { position: relative; display: grid; place-items: center; animation: entrar 1.2s .3s both; }
+.hero-logo img { position: relative; width: min(420px, 90%); animation: flutuar 5s ease-in-out infinite; filter: drop-shadow(0 0 40px rgba(5,131,245,.45)); }
+.anel {
+  position: absolute; width: min(500px, 100%); aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent, var(--azul-vivo), transparent 40%);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%, #000 65%, transparent 66%);
+          mask: radial-gradient(circle, transparent 62%, #000 63%, #000 65%, transparent 66%);
+  animation: girar 8s linear infinite;
+}
+
+/* ---------- Faixa em movimento ---------- */
+.faixa { position: relative; z-index: 1; overflow: hidden; border-block: 1px solid var(--linha); background: var(--grafite); }
+.faixa-trilho { display: flex; width: max-content; animation: correr 28s linear infinite; }
+.faixa:hover .faixa-trilho { animation-play-state: paused; }
+.faixa span { padding: 1.1rem 2.2rem; font: 600 1.1rem var(--titulo); color: var(--cinza); white-space: nowrap; }
+.faixa span::after { content: "</>"; margin-left: 4.4rem; color: var(--azul); }
+
+/* ---------- Seções ---------- */
+.secao { position: relative; z-index: 1; max-width: 1150px; margin: 0 auto; padding: 6rem 1.2rem 2rem; }
+.secao h2 { font: 800 clamp(1.9rem, 4vw, 3rem)/1.15 var(--titulo); }
+.secao-sub { margin: .8rem 0 2.5rem; max-width: 60ch; color: var(--cinza); }
+
+/* Entrada ao rolar a página (a classe .visivel é adicionada pelo script) */
+.revelar { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.revelar.visivel { opacity: 1; transform: none; }
+
+/* ---------- Cartões de serviço ---------- */
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+.cartao {
+  position: relative; overflow: hidden; padding: 2rem; border: 1px solid var(--linha); border-radius: 20px;
+  background: var(--grafite); transform-style: preserve-3d;
+}
+/* Luz azul dentro do cartão seguindo o mouse (--x e --y vêm do script.js) */
+.cartao::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(5,131,245,.28), transparent 70%);
+}
+.cartao:hover { border-color: var(--azul); }
+.cartao:hover::before { opacity: 1; }
+.cartao h3 { position: relative; margin-bottom: .6rem; font: 600 1.3rem var(--titulo); }
+.cartao p { position: relative; color: var(--cinza); }
+
+/* ---------- Processo ---------- */
+.passos { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; counter-reset: p; }
+.passos li { position: relative; padding-top: 4.2rem; }
+.passos span {
+  position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 3rem; height: 3rem;
+  border-radius: 50%; background: var(--degrade); font: 800 1.3rem var(--titulo);
+  animation: pulsar 2.4s ease-out infinite;
+}
+.passos li::after { content: ""; position: absolute; top: 1.5rem; left: 3.6rem; right: 0; height: 2px; background: linear-gradient(90deg, var(--azul), transparent); }
+.passos li:last-child::after { display: none; }
+.passos h3 { font: 600 1.2rem var(--titulo); }
+.passos p { color: var(--cinza); font-size: .95rem; }
+
+/* ---------- Simulador ---------- */
+.simulador { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; }
+.opcoes { display: grid; gap: .8rem; }
+.opcao {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.3rem; border: 1px solid var(--linha); border-radius: 16px; background: var(--grafite);
+  cursor: pointer; transition: border-color .2s, transform .2s, background .2s;
+}
+.opcao:hover { transform: translateX(6px); border-color: var(--azul); }
+.opcao:has(input:checked) { border-color: var(--azul-vivo); background: rgba(10,102,224,.14); }
+.opcao input { width: 1.2rem; height: 1.2rem; accent-color: var(--azul-vivo); }
+.opcao em { font-style: normal; font-size: .85rem; color: var(--cinza); }
+
+.resumo { display: flex; flex-direction: column; gap: .9rem; padding: 2rem; border-radius: 20px; background: var(--degrade); }
+.resumo p { opacity: .85; }
+.resumo strong { font: 800 clamp(2.2rem, 5vw, 3.2rem)/1 var(--titulo); }
+.resumo small { opacity: .85; font-size: .8rem; line-height: 1.4; }
+.resumo input { padding: .85rem 1rem; border: 0; border-radius: 12px; font: 1rem var(--texto); }
+.resumo .botao { background: var(--preto); }
+.resumo .botao:hover { box-shadow: 0 10px 30px -5px rgba(0,0,0,.7); }
+
+/* ---------- Contato ---------- */
+.contatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.contato { padding: 2rem; border: 1px solid var(--linha); border-radius: 20px; background: var(--grafite); transition: transform .25s, border-color .25s, background .25s; }
+.contato:hover { transform: translateY(-8px); border-color: var(--azul-vivo); background: rgba(10,102,224,.14); }
+.contato h3 { font: 600 1.4rem var(--titulo); }
+.contato p { color: var(--cinza); overflow-wrap: anywhere; }
+
+/* ---------- Rodapé ---------- */
+.rodape { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1rem; margin-top: 6rem; padding: 3rem 1rem; border-top: 1px solid var(--linha); color: var(--cinza); font-size: .85rem; text-align: center; }
+
+/* ---------- Animações ---------- */
+@keyframes entrar  { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes flutuar { 50% { transform: translateY(-16px); } }
+@keyframes girar   { to { transform: rotate(360deg); } }
+@keyframes piscar  { 50% { opacity: 0; } }
+@keyframes correr  { to { transform: translateX(-50%); } }
+@keyframes pulsar  { 0% { box-shadow: 0 0 0 0 rgba(5,131,245,.6); } 100% { box-shadow: 0 0 0 18px rgba(5,131,245,0); } }
+
+/* ---------- Celular e tablet ---------- */
+@media (max-width: 860px) {
+  .menu { display: none; }
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 6.5rem; }
+  .hero-sub { margin-inline: auto; }
+  .hero-botoes { justify-content: center; }
+  .hero-logo { order: -1; }
+  .hero-logo img { width: min(260px, 70%); }
+  .anel { width: min(320px, 90%); }
+  .simulador { grid-template-columns: 1fr; }
+  .passos li::after { display: none; }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .revelar { opacity: 1; transform: none; }
+}
